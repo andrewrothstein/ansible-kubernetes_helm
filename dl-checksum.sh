@@ -5,12 +5,12 @@ MIRROR=https://get.helm.sh
 
 dl()
 {
-    local ver=$1
-    local os=$2
-    local arch=$3
-    local archive_type=$4
+    local ver="$1"
+    local os="$2"
+    local arch="$3"
+    local archive_type="$4"
     local platform="${os}-${arch}"
-    local file=helm-${ver}-${platform}.${archive_type}.sha256
+    local file="helm-${ver}-${platform}.${archive_type}.sha256"
     local url="$MIRROR/$file"
     local sum
     sum=$(curl -fsSL --proto '=https' --tlsv1.2 "$url" | awk '{print $1}')
@@ -24,7 +24,7 @@ dl()
 }
 
 dl_ver () {
-    local ver=$1
+    local ver="$1"
     printf "  %s:\n" "$ver"
     dl "$ver" darwin amd64 tar.gz
     dl "$ver" darwin arm64 tar.gz
@@ -36,4 +36,6 @@ dl_ver () {
     dl "$ver" windows amd64 zip
 }
 
-dl_ver "${1:-v4.3.2}"
+for v in "${@:-v4.3.3}"; do
+    dl_ver "$v"
+done
