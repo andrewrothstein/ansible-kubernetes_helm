@@ -36,4 +36,5 @@ galaxy_info:
       versions:
         - jammy
         - noble
+        - resolute
   role_name: kubernetes_helm
